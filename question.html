@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вопрос ❤️</title>
+    <link rel="stylesheet" href="static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="valentine-card" id="question-card">
+            <div class="progress-bar">
+                <div class="progress" id="progress" style="width: 33%"></div>
+            </div>
+            
+            <h2 class="question-title" id="question-counter">Вопрос 1 из 3</h2>
+            <h1 class="question-text" id="question-text">Загрузка...</h1>
+            
+            <div class="answers-container" id="answers-container">
+                <!-- Ответы будут добавлены через JavaScript -->
+            </div>
+            
+            <div class="hint">
+                <p>💡 Выбирай с умом!</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Данные вопросов
+        const QUESTIONS = [
+            {
+                "id": 1,
+                "question": "Кто САМЫЙ милый?",
+                "answers": [
+                    {"text": "ТЫ", "correct": true, "image": "you.png"},
+                    {"text": "Котёнок", "correct": false, "image": "kitten.jpg"}
+                ]
+            },
+            {
+                "id": 2,
+                "question": "Кто САМЫЙ умный?",
+                "answers": [
+                    {"text": "ТЫ", "correct": true, "image": "you.png"},
+                    {"text": "Умный человек в очках", "correct": false, "image": "bill.jpg"}
+                ]
+            }, 
+            {
+                "id": 3,
+                "question": "Кого я БОЛЬШЕ всего люблю?",
+                "answers": [
+                    {"text": "ТЕБЯ", "correct": false, "image": "you.png"},
+                    {"text": "Леона", "correct": true, "image": "leon.jpg"}
+                ]
+            }
+        ];
+
+        // Получаем ID вопроса из URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const questionId = parseInt(urlParams.get('id')) || 1;
+        const currentQuestion = QUESTIONS[questionId - 1];
+        const totalQuestions = QUESTIONS.length;
+
+        // Функция для загрузки вопроса
+        function loadQuestion() {
+            if (!currentQuestion) {
+                window.location.href = 'error.html';
+                return;
+            }
+
+            // Обновляем прогресс
+            const progressPercent = (questionId / totalQuestions) * 100;
+            document.getElementById('progress').style.width = progressPercent + '%';
+            
+            // Обновляем текст
+            document.getElementById('question-counter').textContent = `Вопрос ${questionId} из ${totalQuestions}`;
+            document.getElementById('question-text').textContent = currentQuestion.question;
+
+            // Создаем кнопки ответов
+            const answersContainer = document.getElementById('answers-container');
+            answersContainer.innerHTML = '';
+
+            currentQuestion.answers.forEach(answer => {
+                const button = document.createElement('button');
+                button.className = `answer-btn ${answer.correct ? 'correct-btn' : 'wrong-btn'}`;
+                button.onclick = () => chooseAnswer(answer.correct);
+                
+                const img = document.createElement('img');
+                img.src = `static/images/${answer.image}`;
+                img.alt = 'Сердечко';
+                img.className = 'answer-image';
+                
+                const span = document.createElement('span');
+                span.className = 'answer-text';
+                span.textContent = answer.text;
+                
+                button.appendChild(img);
+                button.appendChild(span);
+                answersContainer.appendChild(button);
+            });
+        }
+
+        function chooseAnswer(isCorrect) {
+            if (isCorrect) {
+                const nextQuestionId = questionId + 1;
+                if (nextQuestionId <= totalQuestions) {
+                    window.location.href = `question.html?id=${nextQuestionId}`;
+                } else {
+                    window.location.href = 'final.html';
+                }
+            } else {
+                window.location.href = 'threat.html';
+            }
+        }
+
+        // Загружаем вопрос при загрузке страницы
+        loadQuestion();
+    </script>
+</body>
+</html>

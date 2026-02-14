@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Валентинка ❤️</title>
-    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="static/style.css">
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -14,12 +14,12 @@
             <p class="subtitle">Выбери свой ответ:</p>
             
             <div class="hearts-container">
-                <button class="heart-btn yes-btn" onclick="chooseYes()">
+                <button class="heart-btn yes-btn" onclick="window.location.href='question.html?id=1'">
                     <span class="heart">❤️</span>
                     <span class="btn-text">ДА</span>
                 </button>
                 
-                <button class="heart-btn no-btn" onclick="chooseNo()">
+                <button class="heart-btn no-btn" onclick="window.location.href='threat.html'">
                     <span class="heart">❤️</span>
                     <span class="btn-text">НЕТ</span>
                 </button>
@@ -32,14 +32,6 @@
     </div>
 
     <script>
-        function chooseYes() {
-            window.location.href = "/question/1";
-        }
-        
-        function chooseNo() {
-            window.location.href = "/threat";
-        }
-        
         // Make "НЕТ" button move on hover
         document.querySelector('.no-btn').addEventListener('mouseover', function() {
             const x = Math.random() * (window.innerWidth - this.offsetWidth);
