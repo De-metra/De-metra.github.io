@@ -7,44 +7,246 @@
     <link rel="stylesheet" href="static/style.css">
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
     <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #ffc0cb, #ff69b4);
+            font-family: 'Roboto', sans-serif;
+            padding: 15px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
         .celebration {
             text-align: center;
-            padding: 40px;
+            padding: 20px;
+            border-radius: 30px;
+            backdrop-filter: blur(10px);
         }
-        
+
+        /* Адаптивный заголовок */
+        .celebration h1 {
+            color: #d43f3f;
+            font-size: clamp(1.8em, 8vw, 3em);
+            line-height: 1.2;
+            margin-bottom: 20px;
+            word-break: break-word;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Блок с поздравлением */
+        .congrats-text {
+            background: linear-gradient(135deg, #fff5f5, #ffffff);
+            padding: clamp(20px, 5vw, 30px);
+            border-radius: 20px;
+            margin: 15px 0 20px 0;
+            border: 2px solid #ffb6c1;
+        }
+
+        .congrats-text h2 {
+            color: #d43f3f;
+            font-size: clamp(1.3em, 5vw, 1.8em);
+            margin-bottom: 15px;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .congrats-text p {
+            font-size: clamp(1em, 4vw, 1.2em);
+            line-height: 1.6;
+            margin: 10px 0;
+        }
+
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.2em, 5vw, 1.5em);
+            color: #ff6b6b;
+            margin-top: 15px;
+            border-top: 2px dashed #ffb6c1;
+            padding-top: 15px;
+        }
+
+        /* Адаптивный GIF/iframe */
+        .gif-container {
+            width: 100%;
+            max-width: 480px;
+            margin: 20px auto;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(255, 0, 0, 0.3);
+            aspect-ratio: 1 / 1;
+        }
+
+        .gif-container iframe,
+        .gif-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Альтернатива для GIF, если iframe не грузится */
+        .gif-fallback {
+            display: none;
+        }
+
+        /* Финальное сообщение */
+        .final-message {
+            background: #fff0f5;
+            padding: clamp(15px, 4vw, 20px);
+            border-radius: 15px;
+            margin: 20px 0;
+            border: 1px solid #ffc0cb;
+        }
+
+        .final-message p {
+            color: #b22222;
+            font-size: clamp(0.9em, 3.5vw, 1.1em);
+            line-height: 1.6;
+            margin: 8px 0;
+        }
+
+        /* Кнопка рестарта */
+        .restart-btn {
+            background: linear-gradient(45deg, #ff4d4d, #ff1a1a);
+            color: white;
+            border: none;
+            padding: clamp(15px, 4vw, 20px) clamp(30px, 8vw, 50px);
+            border-radius: 60px;
+            font-size: clamp(1.1em, 4vw, 1.3em);
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0 10px;
+            box-shadow: 0 10px 20px rgba(255, 0, 0, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            width: auto;
+            min-width: 250px;
+            max-width: 100%;
+        }
+
+        .restart-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(255, 0, 0, 0.4);
+        }
+
+        .restart-btn:active {
+            transform: translateY(0);
+        }
+
+        .restart-btn .heart {
+            font-size: 1.3em;
+            animation: heartbeat 1.5s ease infinite;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            25% { transform: scale(1.2); }
+            35% { transform: scale(1); }
+            45% { transform: scale(1.1); }
+            55% { transform: scale(1); }
+            100% { transform: scale(1); }
+        }
+
+        /* Конфетти - адаптивная версия */
         .confetti {
             position: fixed;
-            width: 10px;
-            height: 10px;
+            width: 8px;
+            height: 8px;
             background: #ff0000;
-            animation: fall 5s infinite;
+            pointer-events: none;
+            z-index: 1000;
+            animation: fall linear infinite;
         }
-        
+
         @keyframes fall {
-            0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
-            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+            0% { 
+                transform: translateY(-10vh) rotate(0deg); 
+                opacity: 0.8; 
+            }
+            100% { 
+                transform: translateY(100vh) rotate(360deg); 
+                opacity: 0; 
+            }
         }
-        
-        .final-gif {
-            max-width: 300px;
-            border-radius: 20px;
-            margin: 20px 0;
-            box-shadow: 0 10px 30px rgba(255, 0, 0, 0.3);
+
+        /* Медиа-запросы для разных устройств */
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+
+            .celebration {
+                padding: 15px;
+                border-radius: 25px;
+            }
+
+            .restart-btn {
+                min-width: 200px;
+                padding: 15px 25px;
+            }
         }
-        
-        .congrats-text {
-            background: white;
-            padding: 30px;
-            border-radius: 20px;
-            margin: 20px 0;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+
+        @media (max-width: 320px) {
+            .restart-btn {
+                min-width: 100%;
+                flex-direction: column;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .celebration {
+                padding: 40px;
+            }
+        }
+
+        /* Для устройств с высоким разрешением */
+        @media (min-width: 1200px) {
+            .container {
+                max-width: 800px;
+            }
+            
+            .celebration {
+                padding: 50px;
+            }
+        }
+
+        /* Анимация появления */
+        .celebration {
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
     </style>
 </head>
 <body>
     <div class="container">
         <div class="celebration">
-            <h1 style="color: #ff0000; font-size: 3em;">🎉 ПОЗДРАВЛЯЮ! 🎉</h1>
+            <h1>🎉 ПОЗДРАВЛЯЮ! 🎉</h1>
             
             <div class="congrats-text">
                 <h2>Ты прошел все испытания! 💖</h2>
